@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Idle MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>🚀 Space Idle MVP</h1>
+
+    <section class="panel">
+      <h2>자원</h2>
+      <div class="stats">
+        <div>철: <span id="iron">0</span></div>
+        <div>구리: <span id="copper">0</span></div>
+        <div>합금: <span id="alloy">0</span></div>
+        <div>연료셀: <span id="fuel">0</span></div>
+      </div>
+      <div class="stats muted">
+        <div>자동 철 생산: <span id="ironRate">0</span>/s</div>
+        <div>자동 구리 생산: <span id="copperRate">0</span>/s</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>채굴/설비</h2>
+      <div class="actions">
+        <button id="mineIron">수동 철 채굴 (+1)</button>
+        <button id="buyAutoMiner">자동 채굴기 구매 (철 60, 구리 10)</button>
+        <button id="buyCopperDrill">구리 드릴 구매 (철 40)</button>
+      </div>
+      <p class="muted">보유: 자동채굴기 <span id="autoMiners">0</span>, 구리드릴 <span id="copperDrills">0</span></p>
+    </section>
+
+    <section class="panel">
+      <h2>정제/제작</h2>
+      <div class="actions">
+        <button id="refineAlloy">합금 정제 (철 10 → 합금 1)</button>
+        <button id="craftFuel">연료셀 제작 (합금 5 + 구리 5)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>함선 탐사</h2>
+      <div class="actions">
+        <button id="buildMinerShip">Miner 함선 제작 (합금 30, 구리 20)</button>
+        <button id="sendExpedition">탐사 출항 (연료셀 1 소모, 30초)</button>
+      </div>
+      <p class="muted">보유 Miner: <span id="minerShips">0</span> | 상태: <span id="expeditionStatus">대기중</span></p>
+    </section>
+
+    <section class="panel">
+      <h2>오프라인 보상</h2>
+      <p id="offlineReport" class="muted">최근 오프라인 보상 없음</p>
+      <button id="resetGame" class="danger">초기화</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
